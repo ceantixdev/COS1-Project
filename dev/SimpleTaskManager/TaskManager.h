@@ -1,0 +1,14 @@
+#pragma once
+#include <string>
+#include <vector>
+#include "Task.h"
+
+class TaskManager {
+private:
+    std::vector<Task> tasks;
+    int nextId = 1;
+
+public:
+    void addTask(const std::string& name);
+    void viewTasks() const;
+};

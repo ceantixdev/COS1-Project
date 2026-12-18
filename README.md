@@ -44,7 +44,21 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+**Overview**
+
+This week, I worked on developing my C++ Simple Task Manager. I created three classes: Task, TaskManager, and Menu. I implemented a working console menu that allows users to add and view tasks.
+
+**Challenges**
+
+One challenge I encountered was organizing my GitHub Issues and getting them to display correctly on my Project board. I also worked on understanding how to separate my application into multiple classes and source files.
+
+**Accomplishments**
+
+I improved my understanding of object-oriented programming, organizing header and source files, and using Git to track changes throughout development.
+
+**Next Steps**
+
+My next priority is implementing task completion and deletion. I also plan to improve input validation and continue testing my application.
 
 ### Week 2
 
