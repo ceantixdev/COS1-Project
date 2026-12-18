@@ -1,10 +1,8 @@
-#include "TaskManager.h"
+#include "Menu.h"
 
 int main() {
-    TaskManager manager;
-
-    manager.addTask("Sample task");
-    manager.viewTasks();
+    Menu menu;
+    menu.run();
 
     return 0;
 }
