@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SimpleTaskManager.vcxproj" />
+  <Project Path="SimpleTaskManager.vcxproj" Id="b0b9e4b2-2872-40a0-b33d-4ef3cb21ee43" />
 </Solution>
