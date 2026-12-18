@@ -11,4 +11,5 @@ private:
 public:
     void addTask(const std::string& name);
     void viewTasks() const;
+    bool completeTask(int id);
 };

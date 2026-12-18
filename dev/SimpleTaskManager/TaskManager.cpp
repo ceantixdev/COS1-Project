@@ -14,3 +14,14 @@ void TaskManager::viewTasks() const {
             << '\n';
     }
 }
+
+bool TaskManager::completeTask(int id) {
+    for (Task& task : tasks) {
+        if (task.getId() == id) {
+            task.markComplete();
+            return true;
+        }
+    }
+
+    return false;
+}
