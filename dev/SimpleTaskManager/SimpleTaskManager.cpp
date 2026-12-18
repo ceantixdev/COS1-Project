@@ -1,11 +1,10 @@
-#include <iostream>
-#include "Task.h"
+#include "TaskManager.h"
 
 int main() {
-    Task task(1, "Sample task");
+    TaskManager manager;
 
-    std::cout << task.getId() << ". "
-        << task.getName() << '\n';
+    manager.addTask("Sample task");
+    manager.viewTasks();
 
     return 0;
 }
