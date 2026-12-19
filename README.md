@@ -1,46 +1,61 @@
-# 🚀 Welcome to Project & Portfolio!
+# Simple Task Manager
 
-This repository will be used to keep track of research and development conducted in this class. Follow the instructions below to get started.
-cos
-### Getting Started
+**Course:** COS119-O - Project & Portfolio 1  
+**Developer:** ceantixdev
 
-**1.** Review the [About](./docs/01_about/README.md) README and all of the links it provides.
+## Project Overview
 
-**2.** Review the documentation and [Getting Started](./docs/02_getting_started/README.md) steps in this repository's docs folder.
+Simple Task Manager is a C++ console application designed to help users organize and manage everyday tasks.
 
-**3.** Attend the first Live Lecture to see a live setup demo. If you are unable to attend, make sure to watch the archive.
+The purpose of this project is to improve my understanding of object-oriented programming, input validation, collection management, debugging, and version control while developing a functional application.
 
-### Next Steps...
+## Current Features
 
-After completing the above steps, feel free to begin updating this readme where indicated below. Remember to update this document each week to receive proper credit for the weekly Milestone assignment.
+- Add tasks with unique IDs.
+- Display tasks and their completion statuses.
+- Mark tasks as complete.
+- Delete existing tasks.
+- Validate numerical input using try/catch.
+- Provide helpful feedback for invalid input and empty task lists.
 
-<br>
+## Class Structure
 
-> ❗️ &nbsp; Now that you have read to this point, go ahead and delete this sentence and everything above it.
+| Class | Responsibility |
+| --- | --- |
+| Task | Stores the task ID, name, and completion status. |
+| TaskManager | Manages task creation, display, completion, and deletion. |
+| Menu | Handles user interaction, menu navigation, and input validation. |
 
-<br>
+## Development Tools
 
-# Project & Portfolio 1
+- C++
+- Visual Studio
+- Git
+- GitHub
+- GitHub Projects
+- Markdown
 
-### Student First & Last Name
+## Running the Application
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+1. Clone the repository.
+2. Open the SimpleTaskManager Visual Studio solution located inside the dev folder.
+3. Build the project.
+4. Run the application using Ctrl + F5.
+5. Select an option from the console menu.
 
-<br>
+## Repository Structure
 
-## 📢 &nbsp; Weekly Stand Up
+- `/dev` - Visual Studio project and C++ source files.
+- `/docs` - Project documentation and planning worksheets.
+- `/images` - Project screenshots and supporting images.
 
-Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
+## Current Limitations
 
-⚙️ Overview - What I worked on this past week
-<br>
-🌵 Challenges - What problems did I have & how I'm addressing them
-<br>
-🏆 Accomplishments - What is something I "leveled up" on this week
-<br>
-🔮 Next Steps - What I plan to prioritize and do next
+Tasks are currently stored in memory using a vector. Task information is not retained after the application closes.
 
-<br>
+---
+
+## Weekly Stand-Ups
 
 ### Week 1
 
@@ -60,14 +75,22 @@ I improved my understanding of object-oriented programming, organizing header an
 
 My next priority is implementing task completion and deletion. I also plan to improve input validation and continue testing my application.
 
+---
+
 ### Week 2
 
 My next stand up will go here...
+
+---
 
 ### Week 3
 
 Stay tuned, this stand up is coming soon...
 
+---
+
 ### Week 4
 
 My final stand up...
+
+---
