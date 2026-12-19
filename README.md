@@ -127,6 +127,24 @@ My primary goal for Week 4 is to implement file input and output so users can sa
 
 ### Week 4
 
-My final stand up...
+**Overview**
+
+This week, I focused on completing my Simple Task Manager by implementing file input and output, improving application reliability, and testing the existing functionality. Users can now save their tasks and restore them during future application sessions.
+
+**Project Wrap-Up**
+
+I integrated save and load options into the main menu, added save-file validation, and ensured that task identifiers and completion statuses are preserved. I also refined error handling and usability while maintaining the existing class structure.
+
+**Challenges**
+
+One challenge was determining how to restore saved task information without losing unique identifiers or replacing existing data when a save file is invalid. I addressed this by storing the next available identifier and validating loaded data in a temporary vector before replacing the current task collection.
+
+**Biggest Takeaway**
+
+The most valuable thing I learned throughout this course was the importance of separating a program into manageable components. Organizing functionality into classes and smaller functions made it easier to develop, debug, and expand my application. Using GitHub Issues and version control also helped me approach development more systematically.
+
+**Future Development**
+
+If I continued developing this project, I would like to implement task priorities, categories, due dates, and automatic saving. I would also consider developing a graphical user interface to make the application more accessible and user friendly.
 
 ---
