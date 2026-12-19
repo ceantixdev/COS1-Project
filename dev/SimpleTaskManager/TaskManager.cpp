@@ -25,3 +25,14 @@ bool TaskManager::completeTask(int id) {
 
     return false;
 }
+
+bool TaskManager::deleteTask(int id) {
+    for (auto it = tasks.begin(); it != tasks.end(); ++it) {
+        if (it->getId() == id) {
+            tasks.erase(it);
+            return true;
+        }
+    }
+
+    return false;
+}
