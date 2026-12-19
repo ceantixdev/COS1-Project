@@ -8,6 +8,10 @@ private:
 
     void display() const;
 
+    bool handleAddTask();
+    bool handleCompleteTask();
+    bool handleDeleteTask();
+
     bool readNumber(const std::string& prompt,
         int minimum,
         int maximum,

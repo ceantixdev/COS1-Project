@@ -55,6 +55,76 @@ bool Menu::readNumber(const std::string& prompt,
     }
 }
 
+bool Menu::handleAddTask() {
+    std::string name;
+
+    std::cout << "Enter task name: ";
+
+    if (!std::getline(std::cin, name)) {
+        return false;
+    }
+
+    if (name.find_first_not_of(" \t\r\n") == std::string::npos) {
+        std::cout << "Task name cannot be empty.\n";
+        return true;
+    }
+
+    manager.addTask(name);
+    std::cout << "Task added successfully.\n";
+
+    return true;
+}
+
+bool Menu::handleCompleteTask() {
+    if (!manager.hasTasks()) {
+        std::cout << "No tasks to complete. Add a task first.\n";
+        return true;
+    }
+
+    manager.viewTasks();
+
+    int id;
+
+    if (!readNumber("Enter the task ID to complete: ", 1,
+        std::numeric_limits<int>::max(), id)) {
+        return false;
+    }
+
+    if (manager.completeTask(id)) {
+        std::cout << "Task marked as complete.\n";
+    }
+    else {
+        std::cout << "Task ID not found. Please check the task list.\n";
+    }
+
+    return true;
+}
+
+bool Menu::handleDeleteTask() {
+    if (!manager.hasTasks()) {
+        std::cout << "No tasks to delete. Add a task first.\n";
+        return true;
+    }
+
+    manager.viewTasks();
+
+    int id;
+
+    if (!readNumber("Enter the task ID to delete: ", 1,
+        std::numeric_limits<int>::max(), id)) {
+        return false;
+    }
+
+    if (manager.deleteTask(id)) {
+        std::cout << "Task deleted successfully.\n";
+    }
+    else {
+        std::cout << "Task ID not found. Please check the task list.\n";
+    }
+
+    return true;
+}
+
 void Menu::run() {
     int choice;
 
@@ -67,21 +137,9 @@ void Menu::run() {
 
         switch (choice) {
         case 1: {
-            std::string name;
-
-            std::cout << "Enter task name: ";
-
-            if (!std::getline(std::cin, name)) {
+            if (!handleAddTask()) {
                 return;
             }
-
-            if (name.find_first_not_of(" \t\r\n") == std::string::npos) {
-                std::cout << "Task name cannot be empty.\n";
-                break;
-            }
-
-            manager.addTask(name);
-            std::cout << "Task added successfully.\n";
             break;
         }
 
@@ -89,55 +147,17 @@ void Menu::run() {
             manager.viewTasks();
             break;
 
-        case 3: {
-            if (!manager.hasTasks()) {
-                std::cout << "No tasks to complete. Add a task first.\n";
-                break;
-            }
-
-            manager.viewTasks();
-
-            int id;
-
-            if (!readNumber("Enter the task ID to complete: ", 1,
-                std::numeric_limits<int>::max(), id)) {
+        case 3:
+            if (!handleCompleteTask()) {
                 return;
             }
-
-            if (manager.completeTask(id)) {
-                std::cout << "Task marked as complete.\n";
-            }
-            else {
-                std::cout << "Task ID not found. Please check the task list.\n";
-            }
-
             break;
-        }
 
-        case 4: {
-            if (!manager.hasTasks()) {
-                std::cout << "No tasks to delete. Add a task first.\n";
-                break;
-            }
-
-            manager.viewTasks();
-
-            int id;
-
-            if (!readNumber("Enter the task ID to delete: ", 1,
-                std::numeric_limits<int>::max(), id)) {
+        case 4:
+            if (!handleDeleteTask()) {
                 return;
             }
-
-            if (manager.deleteTask(id)) {
-                std::cout << "Task deleted successfully.\n";
-            }
-            else {
-                std::cout << "Task ID not found. Please check the task list.\n";
-            }
-
             break;
-        }
 
         case 5:
             std::cout << "Thank you for using Simple Task Manager!\n";
