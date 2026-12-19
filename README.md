@@ -99,7 +99,29 @@ My next priority is to continue testing the application and explore saving and l
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+**Overview**
+
+This week, I focused on improving the structure and functionality of my Simple Task Manager. My main priorities were refactoring the Menu class, expanding task management features, and improving numerical input validation.
+
+**Improvements**
+
+I separated the task creation, completion, and deletion operations into individual functions to simplify the main menu loop. I also implemented task filtering, allowing users to view pending and completed tasks separately, and added a task summary that displays overall completion statistics.
+
+**Challenges**
+
+One challenge was maintaining the application's existing behavior while moving functionality into separate functions. I also worked on improving input validation so that partially valid numbers, empty input, and out-of-range values are handled appropriately.
+
+**Feedback**
+
+The feedback I received on my earlier milestone emphasized reliable input validation, unique task identifiers, and appropriate error messages. I continued building on these recommendations while improving the organization and usability of the application.
+
+**Accomplishments**
+
+I improved my understanding of refactoring, enumerated types, vectors, exception handling, and class responsibilities. I also gained a better understanding of how existing functions can be expanded to support new functionality without unnecessarily duplicating code.
+
+**Next Steps**
+
+My primary goal for Week 4 is to implement file input and output so users can save and load their tasks between application sessions. I also plan to perform additional testing and refine the application before the final submission.
 
 ---
 
