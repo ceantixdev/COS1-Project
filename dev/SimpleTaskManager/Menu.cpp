@@ -1,26 +1,72 @@
 #include "Menu.h"
 #include <iostream>
 #include <string>
+#include <stdexcept>
+#include <limits>
 
 void Menu::display() const {
-    std::cout << "\n=== Simple Task Manager ===\n"
+    std::cout << "\n============================\n"
+        << "    Simple Task Manager\n"
+        << "============================\n"
         << "1. Add a task\n"
         << "2. View all tasks\n"
-        << "3. Exit\n"
-        << "Enter your choice: ";
+        << "3. Mark a task as complete\n"
+        << "4. Delete a task\n"
+        << "5. Exit\n";
+}
+
+bool Menu::readNumber(const std::string& prompt,
+    int minimum,
+    int maximum,
+    int& result) const {
+    std::string input;
+
+    while (true) {
+        std::cout << prompt;
+
+        if (!std::getline(std::cin, input)) {
+            return false;
+        }
+
+        try {
+            std::size_t position;
+            int number = std::stoi(input, &position);
+
+            if (position != input.length()) {
+                throw std::invalid_argument("Invalid characters");
+            }
+
+            if (number < minimum || number > maximum) {
+                throw std::out_of_range("Invalid range");
+            }
+
+            result = number;
+            return true;
+        }
+        catch (const std::exception&) {
+            if (maximum == std::numeric_limits<int>::max()) {
+                std::cout << "Invalid input. Enter a valid positive task ID.\n";
+            }
+            else {
+                std::cout << "Invalid input. Enter a number between "
+                    << minimum << " and " << maximum << ".\n";
+            }
+        }
+    }
 }
 
 void Menu::run() {
-    std::string choice;
+    int choice;
 
     while (true) {
         display();
 
-        if (!std::getline(std::cin, choice)) {
+        if (!readNumber("Enter your choice: ", 1, 5, choice)) {
             return;
         }
 
-        if (choice == "1") {
+        switch (choice) {
+        case 1: {
             std::string name;
 
             std::cout << "Enter task name: ";
@@ -29,18 +75,73 @@ void Menu::run() {
                 return;
             }
 
+            if (name.find_first_not_of(" \t\r\n") == std::string::npos) {
+                std::cout << "Task name cannot be empty.\n";
+                break;
+            }
+
             manager.addTask(name);
-            std::cout << "Task added.\n";
+            std::cout << "Task added successfully.\n";
+            break;
         }
-        else if (choice == "2") {
+
+        case 2:
             manager.viewTasks();
+            break;
+
+        case 3: {
+            if (!manager.hasTasks()) {
+                std::cout << "No tasks to complete. Add a task first.\n";
+                break;
+            }
+
+            manager.viewTasks();
+
+            int id;
+
+            if (!readNumber("Enter the task ID to complete: ", 1,
+                std::numeric_limits<int>::max(), id)) {
+                return;
+            }
+
+            if (manager.completeTask(id)) {
+                std::cout << "Task marked as complete.\n";
+            }
+            else {
+                std::cout << "Task ID not found. Please check the task list.\n";
+            }
+
+            break;
         }
-        else if (choice == "3") {
-            std::cout << "Goodbye!\n";
+
+        case 4: {
+            if (!manager.hasTasks()) {
+                std::cout << "No tasks to delete. Add a task first.\n";
+                break;
+            }
+
+            manager.viewTasks();
+
+            int id;
+
+            if (!readNumber("Enter the task ID to delete: ", 1,
+                std::numeric_limits<int>::max(), id)) {
+                return;
+            }
+
+            if (manager.deleteTask(id)) {
+                std::cout << "Task deleted successfully.\n";
+            }
+            else {
+                std::cout << "Task ID not found. Please check the task list.\n";
+            }
+
+            break;
+        }
+
+        case 5:
+            std::cout << "Thank you for using Simple Task Manager!\n";
             return;
-        }
-        else {
-            std::cout << "Invalid choice. Try again.\n";
         }
     }
 }

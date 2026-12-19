@@ -1,0 +1,118 @@
+# Simple Task Manager - Milestone 2 Planning
+
+**Course:** COS119-O  
+**Student:** ceantixdev
+
+*Planning scope: This worksheet records the starting point and development plan for Week 2. Implementation details are recorded separately in the Milestone 2 development documentation.*
+
+## Project Overview
+
+**Project Name:** Simple Task Manager
+
+**Current functionality**
+
+At the start of Week 2, the C++ console application allowed users to add tasks, view their unique IDs and completion statuses, and exit through a menu. The application uses three classes: `Task`, `TaskManager`, and `Menu`.
+
+## Current Progress Check
+
+**What is working?**
+
+The interactive menu, task creation, task display, and unique ID assignment are implemented. Header and source files are organized by class.
+
+**What is incomplete?**
+
+The original Milestone 1 menu does not provide options for completing or deleting tasks. Numeric input validation and feedback for invalid task IDs and empty task lists also need improvement. Tasks are stored in memory for the duration of the session.
+
+**What needs improvement in the code?**
+
+As the menu grows, repeating validation logic for each option would make the code harder to maintain. Input handling should remain the responsibility of the `Menu` class, while operations on the task collection should remain in `TaskManager`.
+
+## Feature Planning
+
+### Feature 1: Task Completion
+
+**Functionality:** Allow users to select a task by its unique ID and mark it as complete. Display the updated completion status in the task list.
+
+**Purpose:** Give users a way to track their progress instead of maintaining a list of tasks without a way to indicate completion.
+
+### Feature 2: Task Deletion
+
+**Functionality:** Allow users to remove a task by entering its unique ID. Remove the matching task from the vector without changing the IDs of the remaining tasks.
+
+**Purpose:** Allow users to remove tasks they no longer need while maintaining consistent identifiers.
+
+### Feature 3: Input Validation and Usability
+
+**Functionality:** Create a reusable `readNumber()` function using `std::getline()`, `std::stoi()`, and `try/catch`. Validate menu selections and task IDs, reject blank task names, display available tasks before selection, and provide clear error messages.
+
+**Purpose:** Prevent invalid input from interrupting the program, reduce duplicate validation code, and make the application easier to use.
+
+## System Design Updates
+
+**New classes**
+
+No additional classes are necessary for this milestone. The existing class structure supports the planned features.
+
+**Changes to existing classes**
+
+| Class | Planned changes |
+| --- | --- |
+| `Task` | Retain the existing ID, name, completion status, and completion method. |
+| `TaskManager` | Add `completeTask()`, `deleteTask()`, and `hasTasks()`. Improve the task list display. |
+| `Menu` | Add completion and deletion options, implement reusable numeric validation, and improve prompts and feedback. |
+
+**Data structures**
+
+Continue using `std::vector<Task>` to store tasks in memory. Use a vector iterator and `erase()` to remove a selected task. The incrementing `nextId` variable will assign unique IDs without reusing deleted IDs during the same session. Individual tasks will continue to store an integer ID, a string name, and a Boolean completion status.
+
+## Program Flow
+
+1. The program starts and displays the main menu.
+2. The user selects an option to add, view, complete, or delete a task, or to exit.
+3. The program validates the input, calls the appropriate `TaskManager` function, and displays a result or error message.
+4. The menu is displayed again after each operation. The program continues until the user selects Exit or the input stream ends.
+
+## Usability Improvements
+
+- **Clearer prompts:** Label available menu options and explicitly request a task ID for completion or deletion.
+- **Better error handling:** Reject invalid numeric input and blank task names. Provide clear feedback for nonexistent task IDs.
+- **Improved navigation:** Display the task list before completion or deletion, provide helpful messages when the list is empty, and return to the main menu after each operation.
+
+## Potential Challenges
+
+**Anticipated challenges**
+
+The main challenge is handling unexpected numerical input and nonexistent task IDs consistently without crashes or unintended infinite loops. Task deletion also requires care to avoid changing or reusing existing IDs.
+
+**Approach to resolving problems**
+
+Review the Day 3 lecture's reusable exception-handling technique, implement one feature at a time, and use Visual Studio to identify and resolve errors. Test valid and invalid input throughout development. If necessary, request clarification in Discord.
+
+## Level Up Goal
+
+**Focus:** Input validation and exception handling in C++.
+
+**Plan:** Implement a reusable validation function for menu selections and task IDs. Test letters, symbols, negative numbers, out-of-range values, mixed input, and repeated invalid entries. Verify that valid input is still accepted after an error.
+
+## Task Breakdown (GitHub Issues Planning)
+
+The following issues have been created to track the planned work:
+
+- [x] Issue #12: Create reusable try/catch input validation function.
+- [x] Issue #13: Improve task ID validation and error feedback.
+- [x] Issue #14: Test invalid input and edge cases.
+- [x] Carry forward Issue #8 (task completion) and Issue #9 (task deletion) from Week 1.
+
+Issue checkboxes indicate that the work has been identified and tracked, not that implementation or testing is complete.
+
+## Final Planning Check
+
+- [x] Establish the Week 2 development objectives.
+- [x] Identify the order of implementation.
+- [x] Break the planned work into manageable GitHub Issues.
+
+## Final Thoughts
+
+My goal for Milestone 2 is to expand the Simple Task Manager while maintaining an organized and reliable code structure. By prioritizing task completion, task deletion, and reusable input validation, I can improve the functionality of the application without introducing unnecessary complexity.
+
+I plan to develop and test each feature individually, maintain meaningful Git commits, and update my Project board throughout development. This approach will help me strengthen my programming skills while establishing a solid foundation for future milestones.
