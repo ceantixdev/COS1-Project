@@ -1,0 +1,4 @@
+4 3
+1 1 "Review lecture notes"
+2 0 "Complete final project"
+3 0 "Record showcase video"

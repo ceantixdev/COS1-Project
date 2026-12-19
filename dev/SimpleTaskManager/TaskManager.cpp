@@ -1,9 +1,19 @@
 #include "TaskManager.h"
 #include <iostream>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <limits>
 
-void TaskManager::addTask(const std::string& name) {
+bool TaskManager::addTask(const std::string& name) {
+    if (nextId == std::numeric_limits<int>::max()) {
+        return false;
+    }
+
     tasks.emplace_back(nextId, name);
     ++nextId;
+
+    return true;
 }
 
 void TaskManager::viewTasks(TaskFilter filter) const {
@@ -80,4 +90,119 @@ bool TaskManager::deleteTask(int id) {
 
 bool TaskManager::hasTasks() const {
     return !tasks.empty();
+}
+
+bool TaskManager::saveTasks(const std::string& filename) const {
+    std::ofstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    file << nextId << ' ' << tasks.size() << '\n';
+
+    for (const Task& task : tasks) {
+        file << task.getId() << ' '
+            << static_cast<int>(task.isCompleted()) << ' '
+            << std::quoted(task.getName()) << '\n';
+    }
+
+    file.close();
+
+    return !file.fail();
+}
+
+bool TaskManager::loadTasks(const std::string& filename) {
+    std::ifstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    std::vector<Task> loadedTasks;
+
+    int loadedNextId;
+    int taskCount;
+    std::string line;
+
+    if (!std::getline(file, line)) {
+        return false;
+    }
+
+    std::istringstream header(line);
+
+    if (!(header >> loadedNextId >> taskCount)) {
+        return false;
+    }
+
+    header >> std::ws;
+
+    if (!header.eof() || loadedNextId < 1 ||
+        taskCount < 0 || taskCount >= loadedNextId) {
+        return false;
+    }
+
+    for (int i = 0; i < taskCount; ++i) {
+        if (!std::getline(file, line)) {
+            return false;
+        }
+
+        std::istringstream record(line);
+
+        int id;
+        int completed;
+        std::string name;
+
+        if (!(record >> id >> completed)) {
+            return false;
+        }
+
+        record >> std::ws;
+
+        if (record.peek() != '"') {
+            return false;
+        }
+
+        if (!(record >> std::quoted(name))) {
+            return false;
+        }
+
+        record >> std::ws;
+
+        if (!record.eof() ||
+            id < 1 || id >= loadedNextId ||
+            (completed != 0 && completed != 1) ||
+            name.find_first_not_of(" \t\r\n\f\v") == std::string::npos) {
+            return false;
+        }
+
+        for (const Task& existingTask : loadedTasks) {
+            if (existingTask.getId() == id) {
+                return false;
+            }
+        }
+
+        Task task(id, name);
+
+        if (completed == 1) {
+            task.markComplete();
+        }
+
+        loadedTasks.push_back(task);
+    }
+
+    while (std::getline(file, line)) {
+        if (line.find_first_not_of(" \t\r\n\f\v") != std::string::npos) {
+            return false;
+        }
+    }
+
+    if (file.bad() || !file.eof()) {
+        return false;
+    }
+
+    tasks.swap(loadedTasks);
+    nextId = loadedNextId;
+
+    return true;
 }

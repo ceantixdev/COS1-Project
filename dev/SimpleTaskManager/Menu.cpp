@@ -15,7 +15,10 @@ void Menu::display() const {
         << "5. View pending tasks\n"
         << "6. View completed tasks\n"
         << "7. View task summary\n"
-        << "8. Exit\n";
+        << "8. Save tasks\n"
+        << "9. Load tasks\n"
+        << "10. Exit\n"
+        << "\nRemember to save your tasks before exiting.\n";
 }
 
 bool Menu::readNumber(const std::string& prompt,
@@ -89,8 +92,12 @@ bool Menu::handleAddTask() {
         return true;
     }
 
-    manager.addTask(name);
-    std::cout << "Task added successfully.\n";
+    if (manager.addTask(name)) {
+        std::cout << "Task added successfully.\n";
+    }
+    else {
+        std::cout << "Unable to add task. Task ID limit reached.\n";
+    }
 
     return true;
 }
@@ -145,23 +152,60 @@ bool Menu::handleDeleteTask() {
     return true;
 }
 
+void Menu::handleSaveTasks() const {
+    if (manager.saveTasks(saveFilename)) {
+        std::cout << "Tasks saved successfully to "
+            << saveFilename << ".\n";
+    }
+    else {
+        std::cout << "Unable to save tasks. Please check file permissions.\n";
+    }
+}
+
+bool Menu::handleLoadTasks() {
+    if (manager.hasTasks()) {
+        std::string confirmation;
+
+        std::cout << "Loading will replace your current tasks.\n";
+        std::cout << "Continue? (y/n): ";
+
+        if (!std::getline(std::cin, confirmation)) {
+            return false;
+        }
+
+        if (confirmation != "y" && confirmation != "Y") {
+            std::cout << "Loading cancelled.\n";
+            return true;
+        }
+    }
+
+    if (manager.loadTasks(saveFilename)) {
+        std::cout << "Tasks loaded successfully from "
+            << saveFilename << ".\n";
+    }
+    else {
+        std::cout << "Unable to load tasks. Save file is missing or invalid.\n";
+    }
+
+    return true;
+}
+
 void Menu::run() {
     int choice;
 
     while (true) {
         display();
 
-        if (!readNumber("Enter your choice: ", 1, 8, choice)) {
+        if (!readNumber("Enter your choice: ", 1, 10, choice)) {
             return;
         }
 
         switch (choice) {
-        case 1: {
+        case 1:
             if (!handleAddTask()) {
                 return;
             }
             break;
-        }
 
         case 2:
             manager.viewTasks();
@@ -192,6 +236,16 @@ void Menu::run() {
             break;
 
         case 8:
+            handleSaveTasks();
+            break;
+
+        case 9:
+            if (!handleLoadTasks()) {
+                return;
+            }
+            break;
+
+        case 10:
             std::cout << "Thank you for using Simple Task Manager!\n";
             return;
         }
