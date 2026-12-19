@@ -22,4 +22,5 @@ public:
     bool hasTasks() const;
     void viewSummary() const;
     bool saveTasks(const std::string& filename) const;
+    bool loadTasks(const std::string& filename);
 };
