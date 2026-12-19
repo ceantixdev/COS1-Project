@@ -38,6 +38,24 @@ void TaskManager::viewTasks(TaskFilter filter) const {
     }
 }
 
+void TaskManager::viewSummary() const {
+    std::size_t completed = 0;
+
+    for (const Task& task : tasks) {
+        if (task.isCompleted()) {
+            ++completed;
+        }
+    }
+
+    std::size_t total = tasks.size();
+    std::size_t pending = total - completed;
+
+    std::cout << "\n--- Task Summary ---\n";
+    std::cout << "Total Tasks: " << total << '\n';
+    std::cout << "Completed Tasks: " << completed << '\n';
+    std::cout << "Pending Tasks: " << pending << '\n';
+}
+
 bool TaskManager::completeTask(int id) {
     for (Task& task : tasks) {
         if (task.getId() == id) {

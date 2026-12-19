@@ -20,4 +20,5 @@ public:
     bool completeTask(int id);
     bool deleteTask(int id);
     bool hasTasks() const;
+    void viewSummary() const;
 };

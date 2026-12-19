@@ -14,13 +14,15 @@ void Menu::display() const {
         << "4. Delete a task\n"
         << "5. View pending tasks\n"
         << "6. View completed tasks\n"
-        << "7. Exit\n";
+        << "7. View task summary\n"
+        << "8. Exit\n";
 }
 
 bool Menu::readNumber(const std::string& prompt,
     int minimum,
     int maximum,
     int& result) const {
+
     std::string input;
 
     while (true) {
@@ -30,29 +32,45 @@ bool Menu::readNumber(const std::string& prompt,
             return false;
         }
 
+        std::size_t first = input.find_first_not_of(" \t\r\n\f\v");
+
+        if (first == std::string::npos) {
+            std::cout << "Input cannot be empty.\n";
+            continue;
+        }
+
+        std::size_t last = input.find_last_not_of(" \t\r\n\f\v");
+        input = input.substr(first, last - first + 1);
+
         try {
-            std::size_t position;
+            std::size_t position = 0;
             int number = std::stoi(input, &position);
 
             if (position != input.length()) {
-                throw std::invalid_argument("Invalid characters");
+                std::cout << "Invalid input. Enter a whole number.\n";
+                continue;
             }
 
             if (number < minimum || number > maximum) {
-                throw std::out_of_range("Invalid range");
+                if (maximum == std::numeric_limits<int>::max()) {
+                    std::cout << "Enter a valid positive task ID.\n";
+                }
+                else {
+                    std::cout << "Enter a number between "
+                        << minimum << " and " << maximum << ".\n";
+                }
+
+                continue;
             }
 
             result = number;
             return true;
         }
-        catch (const std::exception&) {
-            if (maximum == std::numeric_limits<int>::max()) {
-                std::cout << "Invalid input. Enter a valid positive task ID.\n";
-            }
-            else {
-                std::cout << "Invalid input. Enter a number between "
-                    << minimum << " and " << maximum << ".\n";
-            }
+        catch (const std::invalid_argument&) {
+            std::cout << "Invalid input. Enter a whole number.\n";
+        }
+        catch (const std::out_of_range&) {
+            std::cout << "The number entered is too large or too small.\n";
         }
     }
 }
@@ -66,7 +84,7 @@ bool Menu::handleAddTask() {
         return false;
     }
 
-    if (name.find_first_not_of(" \t\r\n") == std::string::npos) {
+    if (name.find_first_not_of(" \t\r\n\f\v") == std::string::npos) {
         std::cout << "Task name cannot be empty.\n";
         return true;
     }
@@ -133,7 +151,7 @@ void Menu::run() {
     while (true) {
         display();
 
-        if (!readNumber("Enter your choice: ", 1, 7, choice)) {
+        if (!readNumber("Enter your choice: ", 1, 8, choice)) {
             return;
         }
 
@@ -170,6 +188,10 @@ void Menu::run() {
             break;
 
         case 7:
+            manager.viewSummary();
+            break;
+
+        case 8:
             std::cout << "Thank you for using Simple Task Manager!\n";
             return;
         }
