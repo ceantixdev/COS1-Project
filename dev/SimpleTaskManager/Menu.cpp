@@ -5,7 +5,9 @@
 #include <limits>
 
 void Menu::display() const {
-    std::cout << "\n=== Simple Task Manager ===\n"
+    std::cout << "\n============================\n"
+        << "    Simple Task Manager\n"
+        << "============================\n"
         << "1. Add a task\n"
         << "2. View all tasks\n"
         << "3. Mark a task as complete\n"
@@ -35,14 +37,20 @@ bool Menu::readNumber(const std::string& prompt,
             }
 
             if (number < minimum || number > maximum) {
-                throw std::out_of_range("Number outside valid range");
+                throw std::out_of_range("Invalid range");
             }
 
             result = number;
             return true;
         }
         catch (const std::exception&) {
-            std::cout << "Invalid input. Please enter a valid number.\n";
+            if (maximum == std::numeric_limits<int>::max()) {
+                std::cout << "Invalid input. Enter a valid positive task ID.\n";
+            }
+            else {
+                std::cout << "Invalid input. Enter a number between "
+                    << minimum << " and " << maximum << ".\n";
+            }
         }
     }
 }
@@ -73,7 +81,7 @@ void Menu::run() {
             }
 
             manager.addTask(name);
-            std::cout << "Task added.\n";
+            std::cout << "Task added successfully.\n";
             break;
         }
 
@@ -82,9 +90,16 @@ void Menu::run() {
             break;
 
         case 3: {
+            if (!manager.hasTasks()) {
+                std::cout << "No tasks to complete. Add a task first.\n";
+                break;
+            }
+
+            manager.viewTasks();
+
             int id;
 
-            if (!readNumber("Enter task ID: ", 1,
+            if (!readNumber("Enter the task ID to complete: ", 1,
                 std::numeric_limits<int>::max(), id)) {
                 return;
             }
@@ -93,32 +108,39 @@ void Menu::run() {
                 std::cout << "Task marked as complete.\n";
             }
             else {
-                std::cout << "Task not found.\n";
+                std::cout << "Task ID not found. Please check the task list.\n";
             }
 
             break;
         }
 
         case 4: {
+            if (!manager.hasTasks()) {
+                std::cout << "No tasks to delete. Add a task first.\n";
+                break;
+            }
+
+            manager.viewTasks();
+
             int id;
 
-            if (!readNumber("Enter task ID to delete: ", 1,
+            if (!readNumber("Enter the task ID to delete: ", 1,
                 std::numeric_limits<int>::max(), id)) {
                 return;
             }
 
             if (manager.deleteTask(id)) {
-                std::cout << "Task deleted.\n";
+                std::cout << "Task deleted successfully.\n";
             }
             else {
-                std::cout << "Task not found.\n";
+                std::cout << "Task ID not found. Please check the task list.\n";
             }
 
             break;
         }
 
         case 5:
-            std::cout << "Goodbye!\n";
+            std::cout << "Thank you for using Simple Task Manager!\n";
             return;
         }
     }

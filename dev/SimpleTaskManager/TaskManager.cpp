@@ -7,6 +7,13 @@ void TaskManager::addTask(const std::string& name) {
 }
 
 void TaskManager::viewTasks() const {
+    if (tasks.empty()) {
+        std::cout << "No tasks available. Add a task first.\n";
+        return;
+    }
+
+    std::cout << "\n--- Task List ---\n";
+
     for (const Task& task : tasks) {
         std::cout << task.getId() << ". "
             << task.getName()
@@ -35,4 +42,8 @@ bool TaskManager::deleteTask(int id) {
     }
 
     return false;
+}
+
+bool TaskManager::hasTasks() const {
+    return !tasks.empty();
 }
