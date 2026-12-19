@@ -55,7 +55,7 @@ Tasks are currently stored in memory using a vector. Task information is not ret
 
 ---
 
-## Weekly Stand-Ups
+## Weekly Stand Ups
 
 ### Week 1
 
@@ -79,7 +79,21 @@ My next priority is implementing task completion and deletion. I also plan to im
 
 ### Week 2
 
-My next stand up will go here...
+**Overview**
+
+This week, I expanded my Simple Task Manager by implementing the ability to mark tasks as complete and delete tasks. I also created a reusable input validation function and improved the menu to provide clearer prompts and feedback.
+
+**Challenges**
+
+One challenge I encountered was handling invalid input consistently throughout the application. I addressed this by creating a reusable function that uses try/catch to validate numerical input. I also worked on making sure that tasks could be deleted without affecting the IDs of the remaining tasks.
+
+**Accomplishments**
+
+I improved my understanding of exception handling, vectors, and how different classes communicate with each other. My application now supports the four core features I originally planned, and I have a better understanding of how to organize functionality without repeating unnecessary code.
+
+**Next Steps**
+
+My next priority is to continue testing the application and explore saving and loading tasks so users can retain their task lists after closing the program. I also want to continue improving my understanding of C++ and debugging as the project develops.
 
 ---
 
