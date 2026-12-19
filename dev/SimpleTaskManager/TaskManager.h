@@ -21,4 +21,5 @@ public:
     bool deleteTask(int id);
     bool hasTasks() const;
     void viewSummary() const;
+    bool saveTasks(const std::string& filename) const;
 };

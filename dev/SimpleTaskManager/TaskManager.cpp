@@ -1,5 +1,7 @@
 #include "TaskManager.h"
 #include <iostream>
+#include <fstream>
+#include <iomanip>
 
 void TaskManager::addTask(const std::string& name) {
     tasks.emplace_back(nextId, name);
@@ -80,4 +82,24 @@ bool TaskManager::deleteTask(int id) {
 
 bool TaskManager::hasTasks() const {
     return !tasks.empty();
+}
+
+bool TaskManager::saveTasks(const std::string& filename) const {
+    std::ofstream file(filename);
+
+    if (!file.is_open()) {
+        return false;
+    }
+
+    file << nextId << ' ' << tasks.size() << '\n';
+
+    for (const Task& task : tasks) {
+        file << task.getId() << ' '
+            << static_cast<int>(task.isCompleted()) << ' '
+            << std::quoted(task.getName()) << '\n';
+    }
+
+    file.close();
+
+    return !file.fail();
 }
