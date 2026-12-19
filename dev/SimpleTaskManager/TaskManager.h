@@ -3,6 +3,12 @@
 #include <vector>
 #include "Task.h"
 
+enum class TaskFilter {
+    All,
+    Pending,
+    Completed
+};
+
 class TaskManager {
 private:
     std::vector<Task> tasks;
@@ -10,7 +16,7 @@ private:
 
 public:
     void addTask(const std::string& name);
-    void viewTasks() const;
+    void viewTasks(TaskFilter filter = TaskFilter::All) const;
     bool completeTask(int id);
     bool deleteTask(int id);
     bool hasTasks() const;

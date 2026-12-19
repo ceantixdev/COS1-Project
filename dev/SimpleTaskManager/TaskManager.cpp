@@ -6,7 +6,7 @@ void TaskManager::addTask(const std::string& name) {
     ++nextId;
 }
 
-void TaskManager::viewTasks() const {
+void TaskManager::viewTasks(TaskFilter filter) const {
     if (tasks.empty()) {
         std::cout << "No tasks available. Add a task first.\n";
         return;
@@ -14,11 +14,27 @@ void TaskManager::viewTasks() const {
 
     std::cout << "\n--- Task List ---\n";
 
+    bool found = false;
+
     for (const Task& task : tasks) {
+        if (filter == TaskFilter::Pending && task.isCompleted()) {
+            continue;
+        }
+
+        if (filter == TaskFilter::Completed && !task.isCompleted()) {
+            continue;
+        }
+
+        found = true;
+
         std::cout << task.getId() << ". "
             << task.getName()
             << (task.isCompleted() ? " [Complete]" : " [Pending]")
             << '\n';
+    }
+
+    if (!found) {
+        std::cout << "No tasks match the selected filter.\n";
     }
 }
 

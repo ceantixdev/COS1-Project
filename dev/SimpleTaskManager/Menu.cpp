@@ -12,7 +12,9 @@ void Menu::display() const {
         << "2. View all tasks\n"
         << "3. Mark a task as complete\n"
         << "4. Delete a task\n"
-        << "5. Exit\n";
+        << "5. View pending tasks\n"
+        << "6. View completed tasks\n"
+        << "7. Exit\n";
 }
 
 bool Menu::readNumber(const std::string& prompt,
@@ -131,7 +133,7 @@ void Menu::run() {
     while (true) {
         display();
 
-        if (!readNumber("Enter your choice: ", 1, 5, choice)) {
+        if (!readNumber("Enter your choice: ", 1, 7, choice)) {
             return;
         }
 
@@ -160,6 +162,14 @@ void Menu::run() {
             break;
 
         case 5:
+            manager.viewTasks(TaskFilter::Pending);
+            break;
+
+        case 6:
+            manager.viewTasks(TaskFilter::Completed);
+            break;
+
+        case 7:
             std::cout << "Thank you for using Simple Task Manager!\n";
             return;
         }
