@@ -17,7 +17,8 @@ void Menu::display() const {
         << "7. View task summary\n"
         << "8. Save tasks\n"
         << "9. Load tasks\n"
-        << "10. Exit\n";
+        << "10. Exit\n"
+        << "\nRemember to save your tasks before exiting.\n";
 }
 
 bool Menu::readNumber(const std::string& prompt,
@@ -91,8 +92,12 @@ bool Menu::handleAddTask() {
         return true;
     }
 
-    manager.addTask(name);
-    std::cout << "Task added successfully.\n";
+    if (manager.addTask(name)) {
+        std::cout << "Task added successfully.\n";
+    }
+    else {
+        std::cout << "Unable to add task. Task ID limit reached.\n";
+    }
 
     return true;
 }
@@ -196,12 +201,11 @@ void Menu::run() {
         }
 
         switch (choice) {
-        case 1: {
+        case 1:
             if (!handleAddTask()) {
                 return;
             }
             break;
-        }
 
         case 2:
             manager.viewTasks();

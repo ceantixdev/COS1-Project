@@ -15,7 +15,7 @@ private:
     int nextId = 1;
 
 public:
-    void addTask(const std::string& name);
+    bool addTask(const std::string& name);
     void viewTasks(TaskFilter filter = TaskFilter::All) const;
     bool completeTask(int id);
     bool deleteTask(int id);

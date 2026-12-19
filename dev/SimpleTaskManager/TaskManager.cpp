@@ -3,10 +3,17 @@
 #include <fstream>
 #include <iomanip>
 #include <sstream>
+#include <limits>
 
-void TaskManager::addTask(const std::string& name) {
+bool TaskManager::addTask(const std::string& name) {
+    if (nextId == std::numeric_limits<int>::max()) {
+        return false;
+    }
+
     tasks.emplace_back(nextId, name);
     ++nextId;
+
+    return true;
 }
 
 void TaskManager::viewTasks(TaskFilter filter) const {
